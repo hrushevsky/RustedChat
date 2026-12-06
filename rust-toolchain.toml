@@ -1,0 +1,8 @@
+# The Rust version this project is built and tested with. rustup picks it up
+# automatically (and installs it on first use), so a newer stable release on the
+# machine cannot break the build. Raise it on purpose, then run the checks:
+#   cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

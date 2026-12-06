@@ -1,0 +1,43 @@
+[package]
+name = "rustedchat"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "A Linux desktop chat and coding agent for local LLMs (Ollama, llama.cpp, LM Studio) and OpenAI-compatible servers"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hrushevsky/RustedChat"
+readme = "README.md"
+keywords = ["llm", "ollama", "egui", "agent", "chat"]
+categories = ["gui", "development-tools"]
+exclude = ["/.github", "/docs", "/scripts/make_icons.py"]
+
+[dependencies]
+anyhow = "1.0.104"
+async-trait = "0.1.92"
+bytes = "1.12.1"
+directories = "6.0.0"
+eframe = { version = "0.37.0", default-features = false, features = ["clipboard", "default_fonts", "glow", "links", "wayland", "x11"] }
+egui = "0.37.0"
+egui_extras = { version = "0.37", default-features = false, features = ["syntect"] }
+egui_commonmark = { version = "0.26.0", default-features = false, features = ["pulldown_cmark"] }
+futures = "0.3.34"
+ignore = "0.4.34"
+png = "0.18.1"
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+regex = "1.13.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "json"] }
+rfd = { version = "0.17.2", default-features = false, features = ["xdg-portal"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+skrifa = "0.44.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+similar = "3.2.1"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util", "process"] }
+tokio-util = "0.7.20"
+toml = "1.2.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

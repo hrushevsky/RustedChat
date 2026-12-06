@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b4cca"/>
+      <stop offset="1" stop-color="#7b3fe4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)"/>
+  <!-- chat bubble -->
+  <path d="M64 70h128a14 14 0 0 1 14 14v70a14 14 0 0 1-14 14h-72l-34 30v-30h-22a14 14 0 0 1-14-14V84a14 14 0 0 1 14-14z" fill="#ffffff" fill-opacity="0.95"/>
+  <!-- code prompt inside the bubble: > _ -->
+  <path d="M84 100l26 20-26 20" fill="none" stroke="#3b4cca" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="134" width="44" height="12" rx="6" fill="#7b3fe4"/>
+</svg>

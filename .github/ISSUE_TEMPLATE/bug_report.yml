@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a chat in Code mode
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: RustedChat version
+      description: The release you installed, or the commit you built.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux distribution and desktop
+      placeholder: Ubuntu 24.04, GNOME on Wayland
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Model server and model
+      placeholder: Ollama 0.x with qwen3-coder:30b
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: >
+        Text shown in the app, the terminal output if you started it from one, or
+        the server log from ~/.local/share/rustedchat/logs/. Remove anything
+        private first.
+      render: text
