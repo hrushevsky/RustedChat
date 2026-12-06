@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon-256.png" width="128" height="128" alt="The RustedChat icon: a rusty chat bubble with a command prompt">
+</p>
+
 # RustedChat
 
 [![CI](https://github.com/hrushevsky/RustedChat/actions/workflows/ci.yml/badge.svg)](https://github.com/hrushevsky/RustedChat/actions/workflows/ci.yml)
@@ -99,7 +103,8 @@ cargo build --release
 This builds the release binary and installs
 
 - `~/.local/bin/rustedchat` — the program,
-- a **"RustedChat"** entry in the application menu (press Super and type its name),
+- a **"RustedChat"** entry in the application menu with the rusty icon shown at
+  the top of this page (press Super and type its name),
 - a shortcut on `~/Desktop` (marked as trusted, so GNOME does not ask),
 - the icon in all sizes (`~/.local/share/icons/hicolor/…`).
 
