@@ -33,6 +33,13 @@ jobs:
           git fetch --quiet --depth=1 origin "$SHA"
           git checkout --quiet --detach FETCH_HEAD
 
+      # The sandbox tests need bubblewrap, and Ubuntu 24.04 keeps unprivileged
+      # user namespaces behind AppArmor; without either they are skipped.
+      - name: Install bubblewrap for the sandbox tests
+        run: |
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       # rust-toolchain.toml pins the exact Rust version with clippy and rustfmt.
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install
