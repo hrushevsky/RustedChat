@@ -21,7 +21,17 @@ jobs:
     name: Format, lint and test
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      # The repository uses SHA-256 object names, which actions/checkout cannot
+      # fetch yet, so check out the commit with plain git.
+      - name: Check out
+        env:
+          REPO: ${{ github.server_url }}/${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "$REPO"
+          git fetch --quiet --depth=1 origin "$SHA"
+          git checkout --quiet --detach FETCH_HEAD
 
       # rust-toolchain.toml pins the exact Rust version with clippy and rustfmt.
       - name: Install the pinned Rust toolchain
